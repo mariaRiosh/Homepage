@@ -4,6 +4,7 @@ const heroBackground = document.getElementById('hero-background');
 const mobileMenuButton = document.getElementById('mobile-menu-button');
 const mobileMenu = document.getElementById('mobile-menu');
 const closeMobileMenuButton = document.getElementById('close-mobile-menu');
+const menuOverlay = document.getElementById('menu-overlay');
 
 let lastScrollY = window.scrollY;
 
@@ -37,13 +38,22 @@ const handleScroll = () => {
     }
 };
 
-// --- Función para alternar el menú móvil ---
-const toggleMobileMenu = () => {
-    mobileMenu.classList.toggle('hidden');
+const openMenu = () => {
+    mobileMenu.classList.remove('translate-x-full');
+    menuOverlay.classList.remove('hidden');
+    document.body.style.overflow = 'hidden'; // Evita el scroll del fondo
+};
+const closeMenu = () => {
+    mobileMenu.classList.add('translate-x-full');
+    menuOverlay.classList.add('hidden');
+    document.body.style.overflow = ''; // Restaura el scroll
 };
 
 // --- Event Listeners ---
 window.addEventListener('scroll', handleScroll);
+mobileMenuButton.addEventListener('click', openMenu);
+closeMobileMenuButton.addEventListener('click', closeMenu);
+menuOverlay.addEventListener('click', closeMenu);
 
 // Verificar que los elementos existen antes de agregar event listeners
 if (mobileMenuButton) {
